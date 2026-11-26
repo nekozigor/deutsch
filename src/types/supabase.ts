@@ -61,6 +61,135 @@ export type Database = {
                     },
                 ]
             }
+            sentence_tags: {
+                Row: {
+                    sentence_id: number
+                    tag_id: number
+                }
+                ComputedFields: never
+                Insert: {
+                    sentence_id: number
+                    tag_id: number
+                }
+                Update: {
+                    sentence_id?: number
+                    tag_id?: number
+                }
+                Relationships: [
+                    {
+                        foreignKeyName: "sentence_tags_sentence_id_fkey"
+                        columns: ["sentence_id"]
+                        isOneToOne: false
+                        referencedRelation: "sentences"
+                        referencedColumns: ["id"]
+                    },
+                    {
+                        foreignKeyName: "sentence_tags_tag_id_fkey"
+                        columns: ["tag_id"]
+                        isOneToOne: false
+                        referencedRelation: "tags"
+                        referencedColumns: ["id"]
+                    },
+                ]
+            }
+            sentence_tokens: {
+                Row: {
+                    id: number
+                    position: number | null
+                    sentence_id: number
+                    token_text: string
+                    word_id: number | null
+                }
+                ComputedFields: never
+                Insert: {
+                    id?: number
+                    position?: number | null
+                    sentence_id: number
+                    token_text: string
+                    word_id?: number | null
+                }
+                Update: {
+                    id?: number
+                    position?: number | null
+                    sentence_id?: number
+                    token_text?: string
+                    word_id?: number | null
+                }
+                Relationships: [
+                    {
+                        foreignKeyName: "sentence_tokens_sentence_id_fkey"
+                        columns: ["sentence_id"]
+                        isOneToOne: false
+                        referencedRelation: "sentences"
+                        referencedColumns: ["id"]
+                    },
+                    {
+                        foreignKeyName: "sentence_tokens_word_id_fkey"
+                        columns: ["word_id"]
+                        isOneToOne: false
+                        referencedRelation: "words"
+                        referencedColumns: ["id"]
+                    },
+                ]
+            }
+            sentence_translations: {
+                Row: {
+                    id: number
+                    language_code: Database["public"]["Enums"]["translation_code"]
+                    sentence_id: number
+                    translation_text: string
+                }
+                ComputedFields: never
+                Insert: {
+                    id?: number
+                    language_code: Database["public"]["Enums"]["translation_code"]
+                    sentence_id: number
+                    translation_text: string
+                }
+                Update: {
+                    id?: number
+                    language_code?: Database["public"]["Enums"]["translation_code"]
+                    sentence_id?: number
+                    translation_text?: string
+                }
+                Relationships: [
+                    {
+                        foreignKeyName: "sentence_translations_sentence_id_fkey"
+                        columns: ["sentence_id"]
+                        isOneToOne: false
+                        referencedRelation: "sentences"
+                        referencedColumns: ["id"]
+                    },
+                ]
+            }
+            sentences: {
+                Row: {
+                    alternative_answers: Json | null
+                    created_at: string | null
+                    difficulty_level: string | null
+                    german_text: string
+                    id: number
+                    slug: string
+                }
+                ComputedFields: never
+                Insert: {
+                    alternative_answers?: Json | null
+                    created_at?: string | null
+                    difficulty_level?: string | null
+                    german_text: string
+                    id?: number
+                    slug: string
+                }
+                Update: {
+                    alternative_answers?: Json | null
+                    created_at?: string | null
+                    difficulty_level?: string | null
+                    german_text?: string
+                    id?: number
+                    slug?: string
+                }
+                Relationships: []
+            }
             tags: {
                 Row: {
                     id: number

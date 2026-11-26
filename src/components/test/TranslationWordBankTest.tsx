@@ -1,6 +1,7 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useTranslationLanguage } from "../../providers/LanguageContext"
+import { supabase } from "../../supabaseClient"
 
 type WordTile = {
     id: string
@@ -8,212 +9,111 @@ type WordTile = {
 }
 
 type Exercise = {
+    id: number
     source: Record<"en" | "uk", string>
     answer: string[]
     tiles: WordTile[]
 }
 
-const exercises: Exercise[] = [
-    {
-        source: {
-            en: "The goalkeeper catches the ball.",
-            uk: "Воротар ловить м’яч.",
-        },
-        answer: ["Der", "Torwart", "fängt", "den", "Ball."],
-        tiles: [
-            { id: "1-den", word: "den" },
-            { id: "1-torwart", word: "Torwart" },
-            { id: "1-ball", word: "Ball." },
-            { id: "1-faengt", word: "fängt" },
-            { id: "1-der", word: "Der" },
-            { id: "1-spielt", word: "spielt" },
-            { id: "1-die", word: "Die" },
-            { id: "1-spieler", word: "Spieler" },
-            { id: "1-ein", word: "ein" },
-            { id: "1-tor", word: "Tor." },
-            { id: "1-geht", word: "geht" },
-            { id: "1-heute", word: "heute" },
-        ],
-    },
-    {
-        source: {
-            en: "We are going to the stadium.",
-            uk: "Ми йдемо на стадіон.",
-        },
-        answer: ["Wir", "gehen", "zum", "Stadion."],
-        tiles: [
-            { id: "2-zum", word: "zum" },
-            { id: "2-gehen", word: "gehen" },
-            { id: "2-stadion", word: "Stadion." },
-            { id: "2-wir", word: "Wir" },
-            { id: "2-ball", word: "Ball" },
-            { id: "2-der", word: "Der" },
-            { id: "2-spielt", word: "spielt" },
-            { id: "2-faengt", word: "fängt" },
-            { id: "2-die", word: "Die" },
-            { id: "2-fussball", word: "Fußball." },
-            { id: "2-geht", word: "geht" },
-            { id: "2-spieler", word: "Spieler" },
-        ],
-    },
-    {
-        source: {
-            en: "The player plays football.",
-            uk: "Гравець грає у футбол.",
-        },
-        answer: ["Der", "Spieler", "spielt", "Fußball."],
-        tiles: [
-            { id: "3-fussball", word: "Fußball." },
-            { id: "3-spieler", word: "Spieler" },
-            { id: "3-der", word: "Der" },
-            { id: "3-spielt", word: "spielt" },
-            { id: "3-den", word: "den" },
-            { id: "3-torwart", word: "Torwart" },
-            { id: "3-wir", word: "Wir" },
-            { id: "3-faengt", word: "fängt" },
-            { id: "3-ball", word: "Ball." },
-            { id: "3-zum", word: "zum" },
-            { id: "3-gehen", word: "gehen" },
-            { id: "3-stadion", word: "Stadion." },
-        ],
-    },
-    {
-        source: {
-            en: "The team scores a goal.",
-            uk: "Команда забиває гол.",
-        },
-        answer: ["Das", "Team", "erzielt", "ein", "Tor."],
-        tiles: [
-            { id: "4-das", word: "Das" },
-            { id: "4-team", word: "Team" },
-            { id: "4-erzielt", word: "erzielt" },
-            { id: "4-ein", word: "ein" },
-            { id: "4-tor", word: "Tor." },
-            { id: "4-der", word: "Der" },
-            { id: "4-spieler", word: "Spieler" },
-            { id: "4-schiesst", word: "schießt" },
-            { id: "4-ball", word: "Ball" },
-            { id: "4-ballpunkt", word: "Ball." },
-        ],
-    },
-    {
-        source: {
-            en: "The fans cheer loudly.",
-            uk: "Вболівальники голосно кричать.",
-        },
-        answer: ["Die", "Fans", "jubeln", "laut."],
-        tiles: [
-            { id: "5-die", word: "Die" },
-            { id: "5-fans", word: "Fans" },
-            { id: "5-jubeln", word: "jubeln" },
-            { id: "5-laut", word: "laut." },
-            { id: "5-der", word: "Der" },
-            { id: "5-trainer", word: "Trainer" },
-            { id: "5-ruhig", word: "ruhig" },
-            { id: "5-spiel", word: "Spiel" },
-            { id: "5-laufen", word: "laufen" },
-            { id: "5-fussball", word: "Fußball" },
-        ],
-    },
-    {
-        source: {
-            en: "The match starts now.",
-            uk: "Матч починається зараз.",
-        },
-        answer: ["Das", "Spiel", "beginnt", "jetzt."],
-        tiles: [
-            { id: "6-das", word: "Das" },
-            { id: "6-spiel", word: "Spiel" },
-            { id: "6-beginnt", word: "beginnt" },
-            { id: "6-jetzt", word: "jetzt." },
-            { id: "6-der", word: "Der" },
-            { id: "6-torwart", word: "Torwart" },
-            { id: "6-fingt", word: "fängt" },
-            { id: "6-bald", word: "bald" },
-            { id: "6-heim", word: "Heim" },
-            { id: "6-mannschaft", word: "Mannschaft" },
-        ],
-    },
-    {
-        source: {
-            en: "The coach gives instructions.",
-            uk: "Тренер дає інструкції.",
-        },
-        answer: ["Der", "Trainer", "gibt", "Anweisungen."],
-        tiles: [
-            { id: "7-der", word: "Der" },
-            { id: "7-trainer", word: "Trainer" },
-            { id: "7-gibt", word: "gibt" },
-            { id: "7-anweisungen", word: "Anweisungen." },
-            { id: "7-sport", word: "Sport" },
-            { id: "7-spieler", word: "Spieler" },
-            { id: "7-lernen", word: "lernen" },
-            { id: "7-fussball", word: "Fußball" },
-            { id: "7-gehen", word: "gehen" },
-            { id: "7-bald", word: "bald" },
-        ],
-    },
-    {
-        source: {
-            en: "The children watch the match.",
-            uk: "Діти дивляться матч.",
-        },
-        answer: ["Die", "Kinder", "schauen", "sich", "das", "Spiel", "an."],
-        tiles: [
-            { id: "8-die", word: "Die" },
-            { id: "8-kinder", word: "Kinder" },
-            { id: "8-schauen", word: "schauen" },
-            { id: "8-sich", word: "sich" },
-            { id: "8-das", word: "das" },
-            { id: "8-spiel", word: "Spiel" },
-            { id: "8-an", word: "an." },
-            { id: "8-der", word: "Der" },
-            { id: "8-ball", word: "Ball" },
-            { id: "8-gehen", word: "gehen" },
-        ],
-    },
-    {
-        source: {
-            en: "We travel by train to Berlin.",
-            uk: "Ми їдемо потягом до Берліна.",
-        },
-        answer: ["Wir", "fahren", "mit", "dem", "Zug", "nach", "Berlin."],
-        tiles: [
-            { id: "9-wir", word: "Wir" },
-            { id: "9-fahren", word: "fahren" },
-            { id: "9-mit", word: "mit" },
-            { id: "9-dem", word: "dem" },
-            { id: "9-zug", word: "Zug" },
-            { id: "9-nach", word: "nach" },
-            { id: "9-berlin", word: "Berlin." },
-            { id: "9-spieler", word: "Spieler" },
-            { id: "9-ball", word: "Ball" },
-            { id: "9-gehen", word: "gehen" },
-        ],
-    },
-    {
-        source: {
-            en: "They are tired after the game.",
-            uk: "Вони втомлені після гри.",
-        },
-        answer: ["Sie", "sind", "nach", "dem", "Spiel", "müde."],
-        tiles: [
-            { id: "10-sie", word: "Sie" },
-            { id: "10-sind", word: "sind" },
-            { id: "10-nach", word: "nach" },
-            { id: "10-dem", word: "dem" },
-            { id: "10-spiel", word: "Spiel" },
-            { id: "10-muede", word: "müde." },
-            { id: "10-fans", word: "Fans" },
-            { id: "10-ruhig", word: "ruhig" },
-            { id: "10-laut", word: "laut" },
-            { id: "10-tor", word: "Tor" },
-        ],
-    },
-]
+type SpeechRecognitionResult = {
+    isFinal: boolean
+    0: { transcript: string }
+}
+type SpeechRecognitionResultList = {
+    [index: number]: SpeechRecognitionResult
+    length: number
+}
+type SpeechRecognitionEvent = {
+    resultIndex: number
+    results: SpeechRecognitionResultList
+}
+type SpeechRecognitionErrorEvent = {
+    error: string
+}
+type BrowserSpeechRecognition = {
+    lang: string
+    continuous: boolean
+    interimResults: boolean
+    onresult: ((event: SpeechRecognitionEvent) => void) | null
+    onerror: ((event: SpeechRecognitionErrorEvent) => void) | null
+    onend: (() => void) | null
+    start: () => void
+    stop: () => void
+}
+type SpeechRecognitionConstructor = new () => BrowserSpeechRecognition
+type SpeechRecognitionWindow = Window & {
+    SpeechRecognition?: SpeechRecognitionConstructor
+    webkitSpeechRecognition?: SpeechRecognitionConstructor
+}
 
-function shuffleTiles(tiles: WordTile[]) {
-    const shuffled = [...tiles]
+function normalizeSpokenWord(word: string) {
+    return word.replace(/\p{P}/gu, "").toLocaleLowerCase("de-DE")
+}
+
+function normalizeGermanPhonetics(word: string) {
+    return word.replace(/ck/g, "k").replace(/g(?=t$)/g, "k")
+}
+
+function getEditDistance(first: string, second: string) {
+    let previousRow = Array.from({ length: second.length + 1 }, (_, index) => index)
+
+    for (let firstIndex = 0; firstIndex < first.length; firstIndex += 1) {
+        const currentRow = [firstIndex + 1]
+
+        for (let secondIndex = 0; secondIndex < second.length; secondIndex += 1) {
+            const substitutionCost = first[firstIndex] === second[secondIndex] ? 0 : 1
+            currentRow.push(
+                Math.min(
+                    currentRow[secondIndex] + 1,
+                    previousRow[secondIndex + 1] + 1,
+                    previousRow[secondIndex] + substitutionCost,
+                ),
+            )
+        }
+
+        previousRow = currentRow
+    }
+
+    return previousRow[second.length]
+}
+
+function findSpeechMatch(spokenWord: string, tiles: WordTile[]) {
+    const normalizedWord = normalizeSpokenWord(spokenWord)
+    const exactMatch = tiles.find(({ word }) => normalizeSpokenWord(word) === normalizedWord)
+    if (exactMatch) {
+        return exactMatch
+    }
+
+    const phoneticWord = normalizeGermanPhonetics(normalizedWord)
+    const phoneticMatches = tiles.filter(
+        ({ word }) => normalizeGermanPhonetics(normalizeSpokenWord(word)) === phoneticWord,
+    )
+    if (phoneticMatches.length === 1) {
+        return phoneticMatches[0]
+    }
+
+    const nearestMatches = tiles
+        .map((tile) => ({
+            tile,
+            distance: getEditDistance(normalizedWord, normalizeSpokenWord(tile.word)),
+        }))
+        .sort((first, second) => first.distance - second.distance)
+    const nearest = nearestMatches[0]
+    const maxDistance = Math.max(1, Math.floor(normalizedWord.length * 0.25))
+
+    if (
+        !nearest ||
+        nearest.distance > maxDistance ||
+        nearestMatches[1]?.distance === nearest.distance
+    ) {
+        return undefined
+    }
+
+    return nearest.tile
+}
+
+function shuffleItems<T>(items: T[]) {
+    const shuffled = [...items]
 
     for (let index = shuffled.length - 1; index > 0; index -= 1) {
         const randomIndex = Math.floor(Math.random() * (index + 1))
@@ -223,15 +123,152 @@ function shuffleTiles(tiles: WordTile[]) {
     return shuffled
 }
 
+function shuffleTiles(tiles: WordTile[]) {
+    return shuffleItems(tiles)
+}
+
 export default function TranslationWordBankTest() {
     const { t } = useTranslation()
     const { language } = useTranslationLanguage()
+    const [exercises, setExercises] = useState<Exercise[]>([])
     const [questionIndex, setQuestionIndex] = useState(0)
-    const [bankTiles, setBankTiles] = useState(() => shuffleTiles(exercises[0].tiles))
+    const [bankTiles, setBankTiles] = useState<WordTile[]>([])
     const [selectedTiles, setSelectedTiles] = useState<WordTile[]>([])
     const [answerStatus, setAnswerStatus] = useState<"correct" | "incorrect" | null>(null)
     const [isFinished, setIsFinished] = useState(false)
+    const [isLoading, setIsLoading] = useState(true)
+    const [loadError, setLoadError] = useState<string | null>(null)
+    const [loadAttempt, setLoadAttempt] = useState(0)
+    const [isListening, setIsListening] = useState(false)
+    const [speechError, setSpeechError] = useState<string | null>(null)
+    const recognitionRef = useRef<BrowserSpeechRecognition | null>(null)
+
+    useEffect(() => {
+        let cancelled = false
+
+        const loadSentences = async () => {
+            setIsLoading(true)
+            setLoadError(null)
+
+            const { data, error } = await supabase
+                .from("sentences")
+                .select(
+                    "id, german_text, sentence_translations(language_code, translation_text), sentence_tags!inner(tags!inner(name)), sentence_tokens!inner(id, token_text, position)",
+                )
+                .eq("sentence_tags.tags.name", "Wechselpräpositionen")
+                .order("id")
+
+            if (cancelled) {
+                return
+            }
+
+            if (error) {
+                setLoadError(error.message)
+                setIsLoading(false)
+                return
+            }
+
+            try {
+                const loadedExercises = shuffleItems(
+                    data.map(({ id, sentence_translations, sentence_tokens }) => {
+                        const english = sentence_translations.find(
+                            ({ language_code }) => language_code === "en",
+                        )?.translation_text
+                        const ukrainian = sentence_translations.find(
+                            ({ language_code }) => language_code === "ua",
+                        )?.translation_text
+
+                        if (!english || !ukrainian) {
+                            throw new Error(`Sentence ${id} is missing a translation.`)
+                        }
+
+                        const answer = sentence_tokens
+                            .filter(({ position }) => position !== null)
+                            .sort((first, second) => (first.position ?? 0) - (second.position ?? 0))
+                            .map(({ token_text }) => token_text)
+                        if (answer.length === 0) {
+                            throw new Error(`Sentence ${id} has no answer tokens.`)
+                        }
+
+                        return {
+                            id,
+                            source: { en: english, uk: ukrainian },
+                            answer,
+                            tiles: sentence_tokens.map(({ id: tokenId, token_text }) => ({
+                                id: String(tokenId),
+                                word: token_text,
+                            })),
+                        }
+                    }),
+                )
+
+                setExercises(loadedExercises)
+                setQuestionIndex(0)
+                setSelectedTiles([])
+                setAnswerStatus(null)
+                setIsFinished(false)
+                if (loadedExercises.length > 0) {
+                    setBankTiles(shuffleTiles(loadedExercises[0].tiles))
+                }
+            } catch (loadError) {
+                setLoadError(loadError instanceof Error ? loadError.message : String(loadError))
+            } finally {
+                setIsLoading(false)
+            }
+        }
+
+        void loadSentences()
+        return () => {
+            cancelled = true
+        }
+    }, [loadAttempt])
+
+    useEffect(() => {
+        return () => {
+            const recognition = recognitionRef.current
+            if (recognition) {
+                recognition.onend = null
+                recognition.onerror = null
+                recognition.onresult = null
+                recognition.stop()
+            }
+        }
+    }, [])
+
     const exercise = exercises[questionIndex]
+
+    if (isLoading) {
+        return (
+            <section className="word-bank-test">
+                <h1>{t("wordBankTest.title")}</h1>
+                <p role="status">{t("wordBankTest.loading")}</p>
+            </section>
+        )
+    }
+
+    if (loadError) {
+        return (
+            <section className="word-bank-test">
+                <h1>{t("wordBankTest.title")}</h1>
+                <p role="alert">{t("wordBankTest.loadError", { message: loadError })}</p>
+                <button type="button" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
+                    {t("wordBankTest.retry")}
+                </button>
+            </section>
+        )
+    }
+
+    if (exercises.length === 0) {
+        return (
+            <section className="word-bank-test">
+                <h1>{t("wordBankTest.title")}</h1>
+                <p role="status">{t("wordBankTest.empty")}</p>
+                <button type="button" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
+                    {t("wordBankTest.retry")}
+                </button>
+            </section>
+        )
+    }
 
     const selectTile = (tile: WordTile) => {
         if (answerStatus === "correct" || selectedTiles.some(({ id }) => id === tile.id)) {
@@ -240,6 +277,7 @@ export default function TranslationWordBankTest() {
 
         setSelectedTiles((tiles) => [...tiles, tile])
         setAnswerStatus(null)
+        setSpeechError(null)
     }
 
     const removeTile = (tile: WordTile) => {
@@ -249,6 +287,7 @@ export default function TranslationWordBankTest() {
 
         setSelectedTiles((tiles) => tiles.filter(({ id }) => id !== tile.id))
         setAnswerStatus(null)
+        setSpeechError(null)
     }
 
     const checkAnswer = () => {
@@ -257,7 +296,78 @@ export default function TranslationWordBankTest() {
         setAnswerStatus(answer === correctAnswer ? "correct" : "incorrect")
     }
 
+    const startSpeechRecognition = () => {
+        const speechWindow = window as SpeechRecognitionWindow
+        const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition
+
+        if (!Recognition) {
+            setSpeechError(t("wordBankTest.speechUnsupported"))
+            return
+        }
+
+        setSpeechError(null)
+        const recognition = new Recognition()
+        recognition.lang = "de-DE"
+        recognition.continuous = false
+        recognition.interimResults = false
+        recognition.onresult = (event) => {
+            const result = event.results[event.resultIndex]
+            if (!result?.isFinal) {
+                return
+            }
+
+            const spokenWords = (result[0]?.transcript ?? "").trim().split(/\s+/).filter(Boolean)
+            if (spokenWords.length === 0) {
+                setSpeechError(t("wordBankTest.speechEmpty"))
+                return
+            }
+
+            const availableTiles = [...bankTiles]
+            const matchedTiles: WordTile[] = []
+            for (const spokenWord of spokenWords) {
+                const match = findSpeechMatch(spokenWord, availableTiles)
+                if (!match) {
+                    setSpeechError(t("wordBankTest.speechWordNotFound", { word: spokenWord }))
+                    return
+                }
+
+                matchedTiles.push(match)
+                availableTiles.splice(availableTiles.indexOf(match), 1)
+            }
+
+            setSelectedTiles(matchedTiles)
+            setAnswerStatus(null)
+            setSpeechError(null)
+        }
+        recognition.onerror = (event) => {
+            setSpeechError(t("wordBankTest.speechError", { message: event.error }))
+        }
+        recognition.onend = () => {
+            if (recognitionRef.current === recognition) {
+                setIsListening(false)
+                recognitionRef.current = null
+            }
+        }
+
+        try {
+            recognition.start()
+            recognitionRef.current = recognition
+            setIsListening(true)
+        } catch (error) {
+            setSpeechError(
+                t("wordBankTest.speechError", {
+                    message: error instanceof Error ? error.message : String(error),
+                }),
+            )
+        }
+    }
+
+    const stopSpeechRecognition = () => {
+        recognitionRef.current?.stop()
+    }
+
     const advance = () => {
+        stopSpeechRecognition()
         if (questionIndex === exercises.length - 1) {
             setIsFinished(true)
             return
@@ -271,6 +381,7 @@ export default function TranslationWordBankTest() {
     }
 
     const restart = () => {
+        stopSpeechRecognition()
         setQuestionIndex(0)
         setBankTiles(shuffleTiles(exercises[0].tiles))
         setSelectedTiles([])
@@ -320,6 +431,19 @@ export default function TranslationWordBankTest() {
                     </div>
 
                     <p className="word-bank-test__instruction">{t("wordBankTest.instruction")}</p>
+
+                    <button
+                        type="button"
+                        aria-pressed={isListening}
+                        disabled={answerStatus === "correct"}
+                        onClick={isListening ? stopSpeechRecognition : startSpeechRecognition}
+                    >
+                        {isListening
+                            ? t("wordBankTest.stopListening")
+                            : t("wordBankTest.speakAnswer")}
+                    </button>
+                    {isListening && <p role="status">{t("wordBankTest.listening")}</p>}
+                    {speechError && <p role="alert">{speechError}</p>}
 
                     <div
                         className="word-bank-test__answer"
@@ -402,6 +526,7 @@ export default function TranslationWordBankTest() {
                             onClick={() => {
                                 setSelectedTiles([])
                                 setAnswerStatus(null)
+                                setSpeechError(null)
                             }}
                             disabled={selectedTiles.length === 0 || answerStatus === "correct"}
                         >

@@ -1,1 +1,1 @@
-select * from words
+select * from sentences

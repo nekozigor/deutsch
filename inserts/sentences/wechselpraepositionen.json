@@ -1,0 +1,709 @@
+{
+    "topic": "Wechselpräpositionen",
+    "distractors": {
+        "declension": ["der", "die", "das", "den", "dem", "ein", "eine", "einen", "einem", "einer"],
+        "verbs": [
+            "steht",
+            "liegt",
+            "hängt",
+            "stellt",
+            "legt",
+            "setzt",
+            "läuft",
+            "geht",
+            "sitzt",
+            "klebt",
+            "wartet"
+        ],
+        "nouns": [
+            "Tisch",
+            "Stuhl",
+            "Bett",
+            "Fenster",
+            "Tür",
+            "Wand",
+            "Garten",
+            "Schrank",
+            "Sofa",
+            "Regal",
+            "Boden"
+        ]
+    },
+    "sentences": [
+        {
+            "source": {
+                "en": "The picture is hanging on the wall.",
+                "uk": "Картина висить на стіні."
+            },
+            "answer": ["Das", "Bild", "hängt", "an", "der", "Wand."]
+        },
+        {
+            "source": {
+                "en": "I am hanging the picture on the wall.",
+                "uk": "Я вішаю картину на стіну."
+            },
+            "answer": ["Ich", "hänge", "das", "Bild", "an", "die", "Wand."]
+        },
+        {
+            "source": {
+                "en": "The mirror is hanging on the door.",
+                "uk": "Дзеркало висить на дверях."
+            },
+            "answer": ["Der", "Spiegel", "hängt", "an", "der", "Tür."]
+        },
+        {
+            "source": {
+                "en": "She is hanging the mirror on the door.",
+                "uk": "Вона вішає дзеркало на двері."
+            },
+            "answer": ["Sie", "hängt", "den", "Spiegel", "an", "die", "Tür."]
+        },
+        {
+            "source": {
+                "en": "The calendar is hanging on the refrigerator.",
+                "uk": "Календар висить на холодильнику."
+            },
+            "answer": ["Der", "Kalender", "hängt", "am", "Kühlschrank."]
+        },
+        {
+            "source": {
+                "en": "We are hanging the calendar on the refrigerator.",
+                "uk": "Ми вішаємо календар на холодильник."
+            },
+            "answer": ["Wir", "hängen", "den", "Kalender", "an", "den", "Kühlschrank."]
+        },
+        {
+            "source": {
+                "en": "The note is stuck to the window.",
+                "uk": "Записка прикріплена до вікна."
+            },
+            "answer": ["Der", "Zettel", "klebt", "am", "Fenster."]
+        },
+        {
+            "source": {
+                "en": "He is sticking the note to the window.",
+                "uk": "Він прикріплює записку до вікна."
+            },
+            "answer": ["Er", "klebt", "den", "Zettel", "ans", "Fenster."]
+        },
+        {
+            "source": {
+                "en": "The map is hanging on the pinboard.",
+                "uk": "Мапа висить на дошці оголошень."
+            },
+            "answer": ["Die", "Karte", "hängt", "an", "der", "Pinnwand."]
+        },
+        {
+            "source": {
+                "en": "I am hanging the map on the pinboard.",
+                "uk": "Я вішаю мапу на дошку оголошень."
+            },
+            "answer": ["Ich", "hänge", "die", "Karte", "an", "die", "Pinnwand."]
+        },
+        {
+            "source": { "en": "The coat is hanging on the hook.", "uk": "Пальто висить на гачку." },
+            "answer": ["Der", "Mantel", "hängt", "am", "Haken."]
+        },
+
+        {
+            "source": {
+                "en": "The books are lying on the table.",
+                "uk": "Книжки лежать на столі."
+            },
+            "answer": ["Die", "Bücher", "liegen", "auf", "dem", "Tisch."]
+        },
+        {
+            "source": {
+                "en": "I am putting the books on the table.",
+                "uk": "Я кладу книжки на стіл."
+            },
+            "answer": ["Ich", "lege", "die", "Bücher", "auf", "den", "Tisch."]
+        },
+        {
+            "source": { "en": "The cat is sleeping on the sofa.", "uk": "Кіт спить на дивані." },
+            "answer": ["Die", "Katze", "schläft", "auf", "dem", "Sofa."]
+        },
+        {
+            "source": { "en": "The cat is jumping onto the sofa.", "uk": "Кіт стрибає на диван." },
+            "answer": ["Die", "Katze", "springt", "auf", "das", "Sofa."]
+        },
+        {
+            "source": {
+                "en": "The plates are standing on the shelf.",
+                "uk": "Тарілки стоять на полиці."
+            },
+            "answer": ["Die", "Teller", "stehen", "auf", "dem", "Regal."]
+        },
+        {
+            "source": {
+                "en": "She is putting the plates on the shelf.",
+                "uk": "Вона ставить тарілки на полицю."
+            },
+            "answer": ["Sie", "stellt", "die", "Teller", "auf", "das", "Regal."]
+        },
+        {
+            "source": {
+                "en": "The child is sitting on the chair.",
+                "uk": "Дитина сидить на стільці."
+            },
+            "answer": ["Das", "Kind", "sitzt", "auf", "dem", "Stuhl."]
+        },
+        {
+            "source": {
+                "en": "The child is sitting down on the chair.",
+                "uk": "Дитина сідає на стілець."
+            },
+            "answer": ["Das", "Kind", "setzt", "sich", "auf", "den", "Stuhl."]
+        },
+        {
+            "source": {
+                "en": "The shoes are standing on the mat.",
+                "uk": "Черевики стоять на килимку."
+            },
+            "answer": ["Die", "Schuhe", "stehen", "auf", "der", "Matte."]
+        },
+        {
+            "source": {
+                "en": "He is putting the shoes on the mat.",
+                "uk": "Він ставить черевики на килимок."
+            },
+            "answer": ["Er", "stellt", "die", "Schuhe", "auf", "die", "Matte."]
+        },
+        {
+            "source": {
+                "en": "The backpack is lying on the floor.",
+                "uk": "Рюкзак лежить на підлозі."
+            },
+            "answer": ["Der", "Rucksack", "liegt", "auf", "dem", "Boden."]
+        },
+
+        {
+            "source": { "en": "The milk is in the refrigerator.", "uk": "Молоко в холодильнику." },
+            "answer": ["Die", "Milch", "steht", "im", "Kühlschrank."]
+        },
+        {
+            "source": {
+                "en": "He is putting the milk into the refrigerator.",
+                "uk": "Він ставить молоко в холодильник."
+            },
+            "answer": ["Er", "stellt", "die", "Milch", "in", "den", "Kühlschrank."]
+        },
+        {
+            "source": {
+                "en": "The children are playing in the garden.",
+                "uk": "Діти граються в саду."
+            },
+            "answer": ["Die", "Kinder", "spielen", "im", "Garten."]
+        },
+        {
+            "source": {
+                "en": "The children are running into the garden.",
+                "uk": "Діти біжать у сад."
+            },
+            "answer": ["Die", "Kinder", "laufen", "in", "den", "Garten."]
+        },
+        {
+            "source": { "en": "The key is lying in the drawer.", "uk": "Ключ лежить у шухляді." },
+            "answer": ["Der", "Schlüssel", "liegt", "in", "der", "Schublade."]
+        },
+        {
+            "source": {
+                "en": "I am putting the key into the drawer.",
+                "uk": "Я кладу ключ у шухляду."
+            },
+            "answer": ["Ich", "lege", "den", "Schlüssel", "in", "die", "Schublade."]
+        },
+        {
+            "source": { "en": "The guests are in the house.", "uk": "Гості в будинку." },
+            "answer": ["Die", "Gäste", "sind", "im", "Haus."]
+        },
+        {
+            "source": {
+                "en": "The guests are going into the house.",
+                "uk": "Гості заходять у будинок."
+            },
+            "answer": ["Die", "Gäste", "gehen", "in", "das", "Haus."]
+        },
+        {
+            "source": { "en": "The water is in the bottle.", "uk": "Вода в пляшці." },
+            "answer": ["Das", "Wasser", "ist", "in", "der", "Flasche."]
+        },
+        {
+            "source": {
+                "en": "She is pouring the water into the bottle.",
+                "uk": "Вона наливає воду в пляшку."
+            },
+            "answer": ["Sie", "füllt", "das", "Wasser", "in", "die", "Flasche."]
+        },
+        {
+            "source": {
+                "en": "The pupils are sitting in the classroom.",
+                "uk": "Учні сидять у класі."
+            },
+            "answer": ["Die", "Schüler", "sitzen", "im", "Klassenzimmer."]
+        },
+        {
+            "source": {
+                "en": "The pupils are going into the classroom.",
+                "uk": "Учні заходять до класу."
+            },
+            "answer": ["Die", "Schüler", "gehen", "in", "das", "Klassenzimmer."]
+        },
+
+        {
+            "source": {
+                "en": "The dog is lying under the table.",
+                "uk": "Собака лежить під столом."
+            },
+            "answer": ["Der", "Hund", "liegt", "unter", "dem", "Tisch."]
+        },
+        {
+            "source": {
+                "en": "The dog is crawling under the table.",
+                "uk": "Собака заповзає під стіл."
+            },
+            "answer": ["Der", "Hund", "kriecht", "unter", "den", "Tisch."]
+        },
+        {
+            "source": { "en": "The shoes are under the bed.", "uk": "Черевики під ліжком." },
+            "answer": ["Die", "Schuhe", "stehen", "unter", "dem", "Bett."]
+        },
+        {
+            "source": {
+                "en": "She is putting the shoes under the bed.",
+                "uk": "Вона ставить черевики під ліжко."
+            },
+            "answer": ["Sie", "stellt", "die", "Schuhe", "unter", "das", "Bett."]
+        },
+        {
+            "source": {
+                "en": "The ball is lying under the sofa.",
+                "uk": "М'яч лежить під диваном."
+            },
+            "answer": ["Der", "Ball", "liegt", "unter", "dem", "Sofa."]
+        },
+        {
+            "source": {
+                "en": "The child is rolling the ball under the sofa.",
+                "uk": "Дитина закочує м'яч під диван."
+            },
+            "answer": ["Das", "Kind", "rollt", "den", "Ball", "unter", "das", "Sofa."]
+        },
+        {
+            "source": {
+                "en": "The lamp is hanging under the ceiling.",
+                "uk": "Лампа висить під стелею."
+            },
+            "answer": ["Die", "Lampe", "hängt", "unter", "der", "Decke."]
+        },
+        {
+            "source": {
+                "en": "He is hanging the lamp under the ceiling.",
+                "uk": "Він вішає лампу під стелю."
+            },
+            "answer": ["Er", "hängt", "die", "Lampe", "unter", "die", "Decke."]
+        },
+        {
+            "source": {
+                "en": "The cat is sleeping under the chair.",
+                "uk": "Кіт спить під стільцем."
+            },
+            "answer": ["Die", "Katze", "schläft", "unter", "dem", "Stuhl."]
+        },
+        {
+            "source": {
+                "en": "The cat is running under the chair.",
+                "uk": "Кіт забігає під стілець."
+            },
+            "answer": ["Die", "Katze", "läuft", "unter", "den", "Stuhl."]
+        },
+        {
+            "source": {
+                "en": "The suitcase is standing under the window.",
+                "uk": "Валіза стоїть під вікном."
+            },
+            "answer": ["Der", "Koffer", "steht", "unter", "dem", "Fenster."]
+        },
+
+        {
+            "source": {
+                "en": "The lamp is hanging above the dining table.",
+                "uk": "Лампа висить над обіднім столом."
+            },
+            "answer": ["Die", "Lampe", "hängt", "über", "dem", "Esstisch."]
+        },
+        {
+            "source": {
+                "en": "We are hanging the lamp above the dining table.",
+                "uk": "Ми вішаємо лампу над обідній стіл."
+            },
+            "answer": ["Wir", "hängen", "die", "Lampe", "über", "den", "Esstisch."]
+        },
+        {
+            "source": {
+                "en": "The plane is circling above the city.",
+                "uk": "Літак кружляє над містом."
+            },
+            "answer": ["Das", "Flugzeug", "kreist", "über", "der", "Stadt."]
+        },
+        {
+            "source": {
+                "en": "The plane is flying over the city.",
+                "uk": "Літак пролітає над містом."
+            },
+            "answer": ["Das", "Flugzeug", "fliegt", "über", "die", "Stadt."]
+        },
+        {
+            "source": {
+                "en": "The mirror is hanging above the sink.",
+                "uk": "Дзеркало висить над раковиною."
+            },
+            "answer": ["Der", "Spiegel", "hängt", "über", "dem", "Waschbecken."]
+        },
+        {
+            "source": {
+                "en": "She is hanging the mirror above the sink.",
+                "uk": "Вона вішає дзеркало над раковину."
+            },
+            "answer": ["Sie", "hängt", "den", "Spiegel", "über", "das", "Waschbecken."]
+        },
+        {
+            "source": {
+                "en": "The clouds are floating above the mountains.",
+                "uk": "Хмари пливуть над горами."
+            },
+            "answer": ["Die", "Wolken", "schweben", "über", "den", "Bergen."]
+        },
+        {
+            "source": {
+                "en": "The ball is flying over the fence.",
+                "uk": "М'яч перелетів через паркан."
+            },
+            "answer": ["Der", "Ball", "fliegt", "über", "den", "Zaun."]
+        },
+        {
+            "source": { "en": "The bridge is over the river.", "uk": "Міст проходить над річкою." },
+            "answer": ["Die", "Brücke", "liegt", "über", "dem", "Fluss."]
+        },
+        {
+            "source": { "en": "We are walking across the bridge.", "uk": "Ми йдемо через міст." },
+            "answer": ["Wir", "gehen", "über", "die", "Brücke."]
+        },
+        {
+            "source": {
+                "en": "The clock is hanging above the door.",
+                "uk": "Годинник висить над дверима."
+            },
+            "answer": ["Die", "Uhr", "hängt", "über", "der", "Tür."]
+        },
+
+        {
+            "source": {
+                "en": "The bicycle is standing in front of the house.",
+                "uk": "Велосипед стоїть перед будинком."
+            },
+            "answer": ["Das", "Fahrrad", "steht", "vor", "dem", "Haus."]
+        },
+        {
+            "source": {
+                "en": "She is putting the bicycle in front of the house.",
+                "uk": "Вона ставить велосипед перед будинком."
+            },
+            "answer": ["Sie", "stellt", "das", "Fahrrad", "vor", "das", "Haus."]
+        },
+        {
+            "source": {
+                "en": "The children are waiting in front of the school.",
+                "uk": "Діти чекають перед школою."
+            },
+            "answer": ["Die", "Kinder", "warten", "vor", "der", "Schule."]
+        },
+        {
+            "source": {
+                "en": "The children are running to the front of the school.",
+                "uk": "Діти біжать до школи."
+            },
+            "answer": ["Die", "Kinder", "laufen", "vor", "die", "Schule."]
+        },
+        {
+            "source": {
+                "en": "The bus is stopping in front of the station.",
+                "uk": "Автобус зупиняється перед вокзалом."
+            },
+            "answer": ["Der", "Bus", "hält", "vor", "dem", "Bahnhof."]
+        },
+        {
+            "source": {
+                "en": "The driver is moving the bus in front of the station.",
+                "uk": "Водій під'їжджає автобусом до вокзалу."
+            },
+            "answer": ["Der", "Fahrer", "fährt", "den", "Bus", "vor", "den", "Bahnhof."]
+        },
+        {
+            "source": {
+                "en": "The cat is sitting in front of the door.",
+                "uk": "Кіт сидить перед дверима."
+            },
+            "answer": ["Die", "Katze", "sitzt", "vor", "der", "Tür."]
+        },
+        {
+            "source": { "en": "The cat is running to the door.", "uk": "Кіт біжить до дверей." },
+            "answer": ["Die", "Katze", "läuft", "vor", "die", "Tür."]
+        },
+        {
+            "source": {
+                "en": "The tree is standing in front of the window.",
+                "uk": "Дерево стоїть перед вікном."
+            },
+            "answer": ["Der", "Baum", "steht", "vor", "dem", "Fenster."]
+        },
+        {
+            "source": {
+                "en": "We are planting the tree in front of the window.",
+                "uk": "Ми садимо дерево перед вікном."
+            },
+            "answer": ["Wir", "pflanzen", "den", "Baum", "vor", "das", "Fenster."]
+        },
+        {
+            "source": {
+                "en": "The teacher is standing in front of the class.",
+                "uk": "Учитель стоїть перед класом."
+            },
+            "answer": ["Der", "Lehrer", "steht", "vor", "der", "Klasse."]
+        },
+
+        {
+            "source": {
+                "en": "The car is standing behind the house.",
+                "uk": "Автомобіль стоїть за будинком."
+            },
+            "answer": ["Das", "Auto", "steht", "hinter", "dem", "Haus."]
+        },
+        {
+            "source": {
+                "en": "He is driving the car behind the house.",
+                "uk": "Він заїжджає автомобілем за будинок."
+            },
+            "answer": ["Er", "fährt", "das", "Auto", "hinter", "das", "Haus."]
+        },
+        {
+            "source": {
+                "en": "The dog is hiding behind the sofa.",
+                "uk": "Собака ховається за диваном."
+            },
+            "answer": ["Der", "Hund", "versteckt", "sich", "hinter", "dem", "Sofa."]
+        },
+        {
+            "source": {
+                "en": "The dog is running behind the sofa.",
+                "uk": "Собака забігає за диван."
+            },
+            "answer": ["Der", "Hund", "läuft", "hinter", "das", "Sofa."]
+        },
+        {
+            "source": {
+                "en": "The children are playing behind the building.",
+                "uk": "Діти граються за будівлею."
+            },
+            "answer": ["Die", "Kinder", "spielen", "hinter", "dem", "Gebäude."]
+        },
+        {
+            "source": {
+                "en": "The children are going behind the building.",
+                "uk": "Діти йдуть за будівлю."
+            },
+            "answer": ["Die", "Kinder", "gehen", "hinter", "das", "Gebäude."]
+        },
+        {
+            "source": {
+                "en": "The garden is behind the garage.",
+                "uk": "Сад розташований за гаражем."
+            },
+            "answer": ["Der", "Garten", "liegt", "hinter", "der", "Garage."]
+        },
+        {
+            "source": {
+                "en": "She is putting the bin behind the garage.",
+                "uk": "Вона ставить сміттєвий бак за гараж."
+            },
+            "answer": ["Sie", "stellt", "die", "Mülltonne", "hinter", "die", "Garage."]
+        },
+        {
+            "source": {
+                "en": "The boy is standing behind his mother.",
+                "uk": "Хлопчик стоїть за мамою."
+            },
+            "answer": ["Der", "Junge", "steht", "hinter", "seiner", "Mutter."]
+        },
+        {
+            "source": {
+                "en": "The boy is stepping behind his mother.",
+                "uk": "Хлопчик стає за маму."
+            },
+            "answer": ["Der", "Junge", "tritt", "hinter", "seine", "Mutter."]
+        },
+        {
+            "source": {
+                "en": "A small path runs behind the house.",
+                "uk": "За будинком проходить маленька стежка."
+            },
+            "answer": ["Ein", "kleiner", "Weg", "führt", "hinter", "dem", "Haus", "entlang."]
+        },
+
+        {
+            "source": {
+                "en": "The chair is standing next to the window.",
+                "uk": "Стілець стоїть біля вікна."
+            },
+            "answer": ["Der", "Stuhl", "steht", "neben", "dem", "Fenster."]
+        },
+        {
+            "source": {
+                "en": "I am putting the chair next to the window.",
+                "uk": "Я ставлю стілець біля вікна."
+            },
+            "answer": ["Ich", "stelle", "den", "Stuhl", "neben", "das", "Fenster."]
+        },
+        {
+            "source": {
+                "en": "The bag is lying next to the door.",
+                "uk": "Сумка лежить біля дверей."
+            },
+            "answer": ["Die", "Tasche", "liegt", "neben", "der", "Tür."]
+        },
+        {
+            "source": {
+                "en": "He is putting the bag next to the door.",
+                "uk": "Він кладе сумку біля дверей."
+            },
+            "answer": ["Er", "legt", "die", "Tasche", "neben", "die", "Tür."]
+        },
+        {
+            "source": {
+                "en": "The pharmacy is next to the bakery.",
+                "uk": "Аптека розташована біля пекарні."
+            },
+            "answer": ["Die", "Apotheke", "ist", "neben", "der", "Bäckerei."]
+        },
+        {
+            "source": {
+                "en": "They are building a pharmacy next to the bakery.",
+                "uk": "Вони будують аптеку біля пекарні."
+            },
+            "answer": ["Sie", "bauen", "eine", "Apotheke", "neben", "die", "Bäckerei."]
+        },
+        {
+            "source": {
+                "en": "The lamp is standing next to the bed.",
+                "uk": "Лампа стоїть біля ліжка."
+            },
+            "answer": ["Die", "Lampe", "steht", "neben", "dem", "Bett."]
+        },
+        {
+            "source": {
+                "en": "She is placing the lamp next to the bed.",
+                "uk": "Вона ставить лампу біля ліжка."
+            },
+            "answer": ["Sie", "stellt", "die", "Lampe", "neben", "das", "Bett."]
+        },
+        {
+            "source": {
+                "en": "The children are sitting next to their father.",
+                "uk": "Діти сидять поруч із батьком."
+            },
+            "answer": ["Die", "Kinder", "sitzen", "neben", "ihrem", "Vater."]
+        },
+        {
+            "source": {
+                "en": "The children are sitting down next to their father.",
+                "uk": "Діти сідають поруч із батьком."
+            },
+            "answer": ["Die", "Kinder", "setzen", "sich", "neben", "ihren", "Vater."]
+        },
+        {
+            "source": {
+                "en": "A tree is growing next to the road.",
+                "uk": "Біля дороги росте дерево."
+            },
+            "answer": ["Ein", "Baum", "wächst", "neben", "der", "Straße."]
+        },
+
+        {
+            "source": {
+                "en": "The ball is lying between the chairs.",
+                "uk": "М'яч лежить між стільцями."
+            },
+            "answer": ["Der", "Ball", "liegt", "zwischen", "den", "Stühlen."]
+        },
+        {
+            "source": {
+                "en": "I am putting the ball between the chairs.",
+                "uk": "Я кладу м'яч між стільці."
+            },
+            "answer": ["Ich", "lege", "den", "Ball", "zwischen", "die", "Stühle."]
+        },
+        {
+            "source": {
+                "en": "The bench is standing between the trees.",
+                "uk": "Лавка стоїть між деревами."
+            },
+            "answer": ["Die", "Bank", "steht", "zwischen", "den", "Bäumen."]
+        },
+        {
+            "source": {
+                "en": "They are placing the bench between the trees.",
+                "uk": "Вони ставлять лавку між деревами."
+            },
+            "answer": ["Sie", "stellen", "die", "Bank", "zwischen", "die", "Bäume."]
+        },
+        {
+            "source": {
+                "en": "The dog is sitting between the two children.",
+                "uk": "Собака сидить між двома дітьми."
+            },
+            "answer": ["Der", "Hund", "sitzt", "zwischen", "den", "beiden", "Kindern."]
+        },
+        {
+            "source": {
+                "en": "The dog is running between the two children.",
+                "uk": "Собака біжить між двома дітьми."
+            },
+            "answer": ["Der", "Hund", "läuft", "zwischen", "die", "beiden", "Kinder."]
+        },
+        {
+            "source": {
+                "en": "The village lies between the mountains.",
+                "uk": "Село розташоване між горами."
+            },
+            "answer": ["Das", "Dorf", "liegt", "zwischen", "den", "Bergen."]
+        },
+        {
+            "source": {
+                "en": "We are driving between the mountains.",
+                "uk": "Ми їдемо між горами."
+            },
+            "answer": ["Wir", "fahren", "zwischen", "die", "Berge."]
+        },
+        {
+            "source": {
+                "en": "The picture is hanging between the windows.",
+                "uk": "Картина висить між вікнами."
+            },
+            "answer": ["Das", "Bild", "hängt", "zwischen", "den", "Fenstern."]
+        },
+        {
+            "source": {
+                "en": "She is hanging the picture between the windows.",
+                "uk": "Вона вішає картину між вікнами."
+            },
+            "answer": ["Sie", "hängt", "das", "Bild", "zwischen", "die", "Fenster."]
+        },
+        {
+            "source": {
+                "en": "The table is standing between the sofa and the armchair.",
+                "uk": "Стіл стоїть між диваном і кріслом."
+            },
+            "answer": ["Der", "Tisch", "steht", "zwischen", "dem", "Sofa", "und", "dem", "Sessel."]
+        }
+    ]
+}
