@@ -214,6 +214,17 @@
     text-align: center;
 }
 
+.word-bank-layout .word-bank-test {
+    width: 100%;
+    min-height: 31rem;
+    padding: 2rem;
+    border: 1px solid #d8cde8;
+    border-radius: 0.75rem;
+    background: white;
+    box-shadow: 0 0.35rem 0.9rem rgb(34 18 54 / 12%);
+    box-sizing: border-box;
+}
+
 .word-bank-test__progress {
     display: flex;
     align-items: center;
@@ -303,6 +314,37 @@
 }
 
 @media (max-width: 40rem) {
+    .page {
+        padding: 0.75rem;
+    }
+
+    .word-bank-layout .word-bank-test {
+        min-height: 0;
+        padding: 0.75rem;
+    }
+
+    .word-bank-test h1 {
+        margin-bottom: 0.35rem;
+        font-size: 1.15rem;
+    }
+
+    .word-bank-test > p {
+        margin: 0.25rem 0 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .word-bank-test__progress {
+        margin: 0.75rem 0;
+    }
+
+    .word-bank-test__prompt {
+        padding: 0.85rem;
+    }
+
+    .word-bank-test__prompt p {
+        font-size: 1.05rem;
+    }
+
     .word-bank-test__tiles {
         justify-content: start;
     }
@@ -460,4 +502,85 @@
 .word-import button:disabled {
     cursor: wait;
     opacity: 0.6;
+}
+
+.speech-to-text-layout {
+    min-height: calc(100vh - 4rem);
+}
+
+.speech-to-text {
+    max-width: 44rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.speech-to-text__description {
+    color: #5d5568;
+}
+
+.speech-to-text__controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0 1rem;
+}
+
+.speech-to-text button {
+    min-height: 2.75rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid #c9bddb;
+    border-radius: 0.65rem;
+    color: #352a44;
+    background: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.speech-to-text button:focus-visible {
+    outline: 2px solid #6b3db5;
+    outline-offset: 2px;
+}
+
+.speech-to-text button:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+.speech-to-text__listen {
+    border-color: #6b3db5;
+    color: white;
+    background: #6b3db5;
+}
+
+.speech-to-text__listen:hover {
+    background: #58309a;
+}
+
+.speech-to-text__status {
+    color: #16803c;
+    font-weight: 700;
+}
+
+.speech-to-text__error {
+    color: #b42318;
+    font-weight: 700;
+}
+
+.speech-to-text__output {
+    min-height: 12rem;
+    padding: 1.5rem;
+    border: 1px solid #d8cde8;
+    border-radius: 0.75rem;
+    background: white;
+    box-shadow: 0 0.35rem 0.9rem rgb(34 18 54 / 12%);
+    color: var(--text-h);
+    font-size: 1.5rem;
+    line-height: 1.6;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+.speech-to-text__placeholder {
+    color: #81798b;
 }

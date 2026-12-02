@@ -1,0 +1,238 @@
+.word-bank-layout {
+    display: grid;
+    grid-template-columns: minmax(30rem, 36rem) 7.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    min-height: calc(100vh - 4rem);
+}
+
+.article-reference-panel {
+    position: relative;
+    min-width: 7.75rem;
+    min-height: 31rem;
+}
+
+.article-reference-panel__table-wrap {
+    overflow-x: auto;
+}
+
+.article-reference-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #28232f;
+    font-size: 0.94rem;
+}
+
+.article-reference-panel th,
+.article-reference-panel td {
+    height: 2.35rem;
+    padding: 0.38rem 0.55rem;
+    border: 1px solid #cfd3da;
+    text-align: left;
+}
+
+.article-reference-panel thead th {
+    background: #f0f2f5;
+    font-weight: 500;
+}
+
+.article-reference-panel tbody th {
+    background: #f7f7f8;
+    font-weight: 500;
+}
+
+.article-reference-panel tbody td {
+    font-weight: 700;
+}
+
+.article-reference-panel__notes {
+    margin-top: 1.1rem;
+}
+
+.article-reference-panel__notes p {
+    margin: 0 0 0.75rem;
+    color: #28232f;
+    line-height: 1.35;
+}
+
+.article-reference-panel__notes span {
+    display: block;
+    color: #77717f;
+}
+
+.article-reference-panel__tabs {
+    position: absolute;
+    top: 1.75rem;
+    left: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.article-reference-panel__tab {
+    display: grid;
+    width: 7rem;
+    height: 5.75rem;
+    place-items: center;
+    border-radius: 0 0.65rem 0.65rem 0;
+    color: white;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 0.22rem 0.45rem rgb(34 18 54 / 12%);
+    writing-mode: horizontal-tb;
+    border: 0;
+    font-family: inherit;
+}
+
+.article-reference-panel__tab--cases {
+    cursor: pointer;
+}
+
+.article-reference-panel__tab--cases:hover {
+    filter: brightness(1.08);
+    box-shadow:
+        0 0.22rem 0.45rem rgb(34 18 54 / 12%),
+        inset 0 0 0 3px rgb(255 255 255 / 72%);
+}
+
+.article-reference-panel__tab--active {
+    filter: saturate(1.12) brightness(1.08);
+    box-shadow:
+        0 0.22rem 0.45rem rgb(34 18 54 / 16%),
+        inset 0 0 0 3px white;
+    transform: translateX(0.25rem);
+}
+
+.article-reference-panel__tab--cases:focus-visible {
+    outline: 3px solid #6b3db5;
+    outline-offset: 3px;
+}
+
+.article-reference-modal {
+    width: min(42rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 3rem);
+    padding: 1.25rem;
+    border: 1px solid #d8cde8;
+    border-radius: 0.75rem;
+    color: #6b6375;
+    background: white;
+    box-shadow: 0 1rem 3rem rgb(34 18 54 / 24%);
+}
+
+.article-reference-modal::backdrop {
+    background: rgb(8 6 13 / 55%);
+}
+
+.article-reference-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.article-reference-modal__header h2 {
+    margin: 0 0 1.25rem;
+    color: var(--text-h);
+    font-size: 1.35rem;
+}
+
+.article-reference-modal__close {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    color: #6b6375;
+    background: transparent;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.article-reference-modal__close:focus-visible {
+    outline: 3px solid #6b3db5;
+    outline-offset: 2px;
+}
+
+.article-reference-panel__tab--articles {
+    height: 6.25rem;
+    background: #58a5e8;
+}
+
+.article-reference-panel__tab--cases {
+    background: #f05c69;
+    writing-mode: vertical-rl;
+}
+
+.article-reference-panel__tab--prepositions {
+    background: #56a96b;
+    writing-mode: vertical-rl;
+}
+
+.article-reference-panel__tab--verbs {
+    background: #ffd33d;
+    color: #111;
+    writing-mode: vertical-rl;
+}
+
+@media (max-width: 66rem) {
+    .word-bank-layout {
+        grid-template-columns: minmax(0, 44rem);
+        align-items: start;
+        gap: 0.75rem;
+        min-height: auto;
+    }
+
+    .article-reference-panel {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .article-reference-panel__tabs {
+        position: static;
+        display: flex;
+        justify-content: center;
+        gap: 0.25rem;
+        margin: 0 auto 0.25rem;
+    }
+
+    .article-reference-panel__tab,
+    .article-reference-panel__tab--articles,
+    .article-reference-panel__tab--cases,
+    .article-reference-panel__tab--prepositions,
+    .article-reference-panel__tab--verbs {
+        width: auto;
+        height: 2.25rem;
+        min-width: 4.75rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 0.35rem;
+        writing-mode: horizontal-tb;
+        box-shadow: none;
+        font-size: 0.78rem;
+    }
+
+    .article-reference-panel__tab--cases {
+        cursor: pointer;
+    }
+
+    .article-reference-modal {
+        width: calc(100vw - 1.5rem);
+        max-height: calc(100vh - 1.5rem);
+        padding: 0.85rem;
+    }
+
+    .article-reference-modal table {
+        font-size: 0.72rem;
+    }
+
+    .article-reference-modal th,
+    .article-reference-modal td {
+        height: 1.65rem;
+        padding: 0.25rem 0.28rem;
+    }
+
+    .article-reference-modal__header h2 {
+        font-size: 1.05rem;
+    }
+}

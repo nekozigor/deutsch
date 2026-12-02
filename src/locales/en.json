@@ -13,6 +13,7 @@
         "admin": "Admin",
         "articleTest": "German article quiz",
         "wordBankTest": "Practice Wechselpräpositionen",
+        "speechToText": "Speak German",
         "sein": "sein",
         "haben": "haben",
         "definiteArticleDeclension": "Definite article declension",
@@ -23,6 +24,30 @@
     "common": {
         "shuffle": "Shuffle",
         "allRowsCorrect": "Correct! All rows are in the right order."
+    },
+    "articleReference": {
+        "label": "Article declension reference",
+        "title": "Article declension (cases)",
+        "close": "Close",
+        "cases": "Cases",
+        "casesTitle": "Cases",
+        "prepositions": "Prepositions",
+        "verbs": "Verbs",
+        "case": "Case",
+        "caseShort": "Cases",
+        "masculine": "Masc.",
+        "masculineShort": "Masch",
+        "feminine": "Fem.",
+        "feminineShort": "Fem",
+        "neuter": "Neuter",
+        "neuterShort": "Neut",
+        "plural": "Plural",
+        "pluralShort": "Plural",
+        "mobileRule": "Rule: choose the article according to the case of the noun Mann.",
+        "dativ": "Ich gebe dem Mann ein Buch.",
+        "dativExample": "Nominativ: der, Dativ: dem.",
+        "accusativ": "Ich sehe den Mann.",
+        "accusativExample": "Akkusativ: den — masculine."
     },
     "haben": {
         "title": "The verb haben — to have",
@@ -96,6 +121,18 @@
         "correct": "Correct!",
         "incorrect": "Not quite. Change the words and try again.",
         "finished": "Great work! You completed all the sentences."
+    },
+    "speechToText": {
+        "title": "Speak in German",
+        "description": "Press the microphone button and say a sentence in German.",
+        "start": "Start speaking",
+        "stop": "Stop",
+        "clear": "Clear",
+        "listening": "Listening in German...",
+        "unsupported": "Speech recognition is not supported in this browser.",
+        "error": "Speech recognition failed: {{message}}",
+        "outputLabel": "Recognized German text",
+        "placeholder": "Your spoken text will appear here."
     },
     "genderHelp": {
         "trigger": "How can I identify a noun's gender?",

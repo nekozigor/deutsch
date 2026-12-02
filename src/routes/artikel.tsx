@@ -1,13 +1,10 @@
-import { createRoute } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Route as rootRoute } from "./__root"
 import Quiz from "../pages/artikel/Quiz"
 import ChooseThemes from "../pages/artikel/ChooseThemes"
 
-export const Route = createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/artikel",
+export const Route = createFileRoute("/artikel")({
     component: ArtikelPage,
 })
 

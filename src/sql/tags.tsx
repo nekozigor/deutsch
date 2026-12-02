@@ -1,4 +1,4 @@
-import { supabase } from "../supabaseClient"
+import { fetchAllTags as fetchTags } from "../db/functions"
 
 export type Tag = {
     id: number
@@ -6,11 +6,5 @@ export type Tag = {
 }
 
 export async function fetchAllTags(): Promise<Tag[]> {
-    const { data, error } = await supabase.from("tags").select("id, name").order("name")
-
-    if (error) {
-        throw error
-    }
-
-    return data
+    return fetchTags()
 }

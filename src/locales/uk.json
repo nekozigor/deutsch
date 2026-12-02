@@ -13,6 +13,7 @@
         "admin": "Адміністрування",
         "articleTest": "Тест на німецькі артиклі",
         "wordBankTest": "Тест на Wechselpräpositionen",
+        "speechToText": "Говорити німецькою",
         "sein": "sein",
         "haben": "haben",
         "definiteArticleDeclension": "Відмінювання означеного артикля",
@@ -23,6 +24,30 @@
     "common": {
         "shuffle": "Перемішати",
         "allRowsCorrect": "Правильно! Усі рядки зібрано."
+    },
+    "articleReference": {
+        "label": "Підказка зі відмінювання артиклів",
+        "title": "Склонение артиклей (Падежи)",
+        "close": "Закрити",
+        "cases": "Падежи",
+        "casesTitle": "Падежи",
+        "prepositions": "Предлоги",
+        "verbs": "Глаголы",
+        "case": "Падеж",
+        "caseShort": "Cases",
+        "masculine": "Муж. р.",
+        "masculineShort": "Masch",
+        "feminine": "Жен. р.",
+        "feminineShort": "Fem",
+        "neuter": "Ср. р.",
+        "neuterShort": "Neut",
+        "plural": "Множ.",
+        "pluralShort": "Plural",
+        "mobileRule": "Правило: Выбираем артикль по падежу существительного Mann.",
+        "dativ": "Ich gebe dem Mann ein Buch.",
+        "dativExample": "Nominativ: der, Dativ: dem.",
+        "accusativ": "Ich sehe den Mann.",
+        "accusativExample": "Akkusativ: den — für мужский рід."
     },
     "haben": {
         "title": "Дієслово haben — мати",
@@ -96,6 +121,18 @@
         "correct": "Правильно!",
         "incorrect": "Майже. Змініть слова й спробуйте ще раз.",
         "finished": "Чудово! Ви склали всі речення."
+    },
+    "speechToText": {
+        "title": "Говорити німецькою",
+        "description": "Натисніть кнопку з мікрофоном і вимовте речення німецькою.",
+        "start": "Почати говорити",
+        "stop": "Зупинити",
+        "clear": "Очистити",
+        "listening": "Слухаю німецьку мову...",
+        "unsupported": "Цей браузер не підтримує розпізнавання мовлення.",
+        "error": "Не вдалося розпізнати мовлення: {{message}}",
+        "outputLabel": "Розпізнаний німецький текст",
+        "placeholder": "Тут з'явиться текст, який ви сказали."
     },
     "genderHelp": {
         "trigger": "Як визначити рід іменника?",

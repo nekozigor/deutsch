@@ -11,6 +11,7 @@ export default function Quiz({ selectedTagsIds }: { selectedTagsIds: number[] | 
     const { getNextWord, isEnded, loading } = useNounGenerator(selectedTagsIds)
     const [wrongAnswers, setWrongAnswers] = useState<number>(0)
     const [answersCount, setAnswersCount] = useState<number>(0)
+    const initialWordLoaded = useRef(false)
 
     const checkAnswer = async (answer: boolean) => {
         if (answer) {
@@ -26,12 +27,17 @@ export default function Quiz({ selectedTagsIds }: { selectedTagsIds: number[] | 
     }
 
     useEffect(() => {
+        if (initialWordLoaded.current) {
+            return
+        }
+
+        initialWordLoaded.current = true
         const fetchInitialWord = async () => {
             const word = await getNextWord()
             setCurrentWord(word)
         }
-        fetchInitialWord()
-    }, [])
+        void fetchInitialWord()
+    }, [getNextWord])
 
     if (isEnded) {
         return <p>{t("artikelQuiz.finished")}</p>

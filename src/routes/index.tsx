@@ -1,6 +1,5 @@
-import { createRoute, Link } from "@tanstack/react-router"
+import { createFileRoute, Link } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { Route as rootRoute } from "./__root"
 
 // oxlint-disable-next-line react/only-export-components
 function HomePage() {
@@ -14,6 +13,7 @@ function HomePage() {
                     <h2>{t("home.tests")}</h2>
                     <Link to="/artikel">{t("home.articleTest")}</Link>
                     <Link to="/translate-to-german">{t("home.wordBankTest")}</Link>
+                    <Link to="/speech-to-text">{t("home.speechToText")}</Link>
                 </section>
                 <section className="home__group">
                     <h2>{t("home.grammar")}</h2>
@@ -32,8 +32,6 @@ function HomePage() {
     )
 }
 
-export const Route = createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/",
+export const Route = createFileRoute("/")({
     component: HomePage,
 })

@@ -9,7 +9,11 @@ const LanguageContext = createContext<{
 } | null>(null)
 
 function getInitialLanguage(): TranslationLanguage {
-    const storedLanguage = localStorage.getItem("translation-language")
+    if (typeof window === "undefined") {
+        return "en"
+    }
+
+    const storedLanguage = window.localStorage.getItem("translation-language")
     return storedLanguage === "uk" || storedLanguage === "ua" ? "uk" : "en"
 }
 
@@ -21,7 +25,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }, [language])
 
     const setLanguage = (nextLanguage: TranslationLanguage) => {
-        localStorage.setItem("translation-language", nextLanguage)
+        if (typeof window !== "undefined") {
+            window.localStorage.setItem("translation-language", nextLanguage)
+        }
         void i18n.changeLanguage(nextLanguage)
         setLanguageState(nextLanguage)
     }

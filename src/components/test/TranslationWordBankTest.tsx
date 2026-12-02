@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useTranslationLanguage } from "../../providers/LanguageContext"
-import { supabase } from "../../supabaseClient"
+import { fetchGermanSentences } from "../../db/functions"
 
 type WordTile = {
     id: string
@@ -150,21 +150,9 @@ export default function TranslationWordBankTest() {
             setIsLoading(true)
             setLoadError(null)
 
-            const { data, error } = await supabase
-                .from("sentences")
-                .select(
-                    "id, german_text, sentence_translations(language_code, translation_text), sentence_tags!inner(tags!inner(name)), sentence_tokens!inner(id, token_text, position)",
-                )
-                .eq("sentence_tags.tags.name", "Wechselpräpositionen")
-                .order("id")
+            const data = await fetchGermanSentences()
 
             if (cancelled) {
-                return
-            }
-
-            if (error) {
-                setLoadError(error.message)
-                setIsLoading(false)
                 return
             }
 

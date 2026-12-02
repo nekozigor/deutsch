@@ -52,7 +52,7 @@ export function useNounGenerator(selectedTagsIds: number[] | null) {
         } finally {
             setLoading(false)
         }
-    }, [loading])
+    }, [loading, selectedTagsIds])
 
     // Главная функция: получить следующее слово
     const getNextWord = useCallback(async () => {

@@ -1,15 +1,11 @@
 import React, { useState } from "react"
-import { createRoute } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { supabase } from "../supabaseClient"
-import { type Database } from "../types/supabase"
-import { Route as rootRoute } from "./__root"
+import { addWord } from "../db/functions"
 
-type PartOfSpeech = Database["public"]["Tables"]["words"]["Row"]["part_of_speech"]
+type PartOfSpeech = "noun" | "verb" | "adjective" | "other"
 
-export const Route = createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/add-word",
+export const Route = createFileRoute("/add-word")({
     component: AddWordForm,
 })
 
@@ -26,21 +22,16 @@ function AddWordForm() {
         e.preventDefault()
         setStatus(t("addWord.saving"))
 
-        const { error } = await supabase
-            .from("words")
-            .insert([
-                {
-                    word: word,
-                    part_of_speech: partOfSpeech,
-                } as never,
-            ])
-            .select()
-
-        if (error) {
-            setStatus(t("addWord.error", { message: error.message }))
-        } else {
+        try {
+            await addWord({ data: { word, partOfSpeech } })
             setStatus(t("addWord.success", { word }))
             setWord("")
+        } catch (error) {
+            setStatus(
+                t("addWord.error", {
+                    message: error instanceof Error ? error.message : String(error),
+                }),
+            )
         }
     }
 

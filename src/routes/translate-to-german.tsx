@@ -1,10 +1,8 @@
-import { createRoute } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
 import TranslationWordBankTest from "../components/test/TranslationWordBankTest"
-import { Route as rootRoute } from "./__root"
+import ArticleReferencePanel from "../components/widget/ArticleReferencePanel"
 
-export const Route = createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/translate-to-german",
+export const Route = createFileRoute("/translate-to-german")({
     component: TranslateToGermanPage,
 })
 
@@ -12,7 +10,10 @@ export const Route = createRoute({
 function TranslateToGermanPage() {
     return (
         <main className="page">
-            <TranslationWordBankTest />
+            <div className="word-bank-layout">
+                <TranslationWordBankTest />
+                <ArticleReferencePanel />
+            </div>
         </main>
     )
 }

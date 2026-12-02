@@ -1,6 +1,7 @@
 import react, { reactCompilerPreset } from "@vitejs/plugin-react"
 import babel from "@rolldown/plugin-babel"
 import { defineConfig, lazyPlugins } from "vite-plus"
+import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -34,5 +35,9 @@ export default defineConfig({
             },
         ],
     },
-    plugins: lazyPlugins(() => [react(), babel({ presets: [reactCompilerPreset()] })]),
+    plugins: lazyPlugins(() => [
+        tanstackStart(),
+        react(),
+        babel({ presets: [reactCompilerPreset()] }),
+    ]),
 })

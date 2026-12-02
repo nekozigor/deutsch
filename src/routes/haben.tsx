@@ -1,8 +1,7 @@
-import { createRoute } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 
 import ConjugationTable, { type ConjugationTableRow } from "../components/ConjugationTable"
-import { Route as rootRoute } from "./__root"
 import "../css/conjugation-table.css"
 
 const conjugations: ConjugationTableRow[] = [
@@ -32,8 +31,6 @@ function HabenPage() {
     )
 }
 
-export const Route = createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/haben",
+export const Route = createFileRoute("/haben")({
     component: HabenPage,
 })
