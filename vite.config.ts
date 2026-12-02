@@ -38,7 +38,13 @@ export default defineConfig({
     },
     plugins: lazyPlugins(() => [
         tanstackStart(),
-        netlify(),
+        netlify({
+            dev: {
+                edgeFunctions: {
+                    enabled: false,
+                },
+            },
+        }),
         react(),
         babel({ presets: [reactCompilerPreset()] }),
     ]),
