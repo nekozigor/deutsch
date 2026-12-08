@@ -1,132 +1,16 @@
-import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-
-type SpeechRecognitionResult = {
-    isFinal: boolean
-    0: { transcript: string }
-}
-
-type SpeechRecognitionEvent = {
-    resultIndex: number
-    results: {
-        [index: number]: SpeechRecognitionResult
-        length: number
-    }
-}
-
-type SpeechRecognitionErrorEvent = {
-    error: string
-}
-
-type BrowserSpeechRecognition = {
-    lang: string
-    continuous: boolean
-    interimResults: boolean
-    onresult: ((event: SpeechRecognitionEvent) => void) | null
-    onerror: ((event: SpeechRecognitionErrorEvent) => void) | null
-    onend: (() => void) | null
-    start: () => void
-    stop: () => void
-    abort: () => void
-}
-
-type SpeechRecognitionConstructor = new () => BrowserSpeechRecognition
-type SpeechRecognitionWindow = Window & {
-    SpeechRecognition?: SpeechRecognitionConstructor
-    webkitSpeechRecognition?: SpeechRecognitionConstructor
-}
+import { useSpeechRecognition } from "../hooks/useSpeechRecognition"
 
 export default function SpeechToText() {
     const { t } = useTranslation()
-    const recognitionRef = useRef<BrowserSpeechRecognition | null>(null)
-    const [finalText, setFinalText] = useState("")
-    const [interimText, setInterimText] = useState("")
-    const [isListening, setIsListening] = useState(false)
-    const [error, setError] = useState<string | null>(null)
-
-    useEffect(() => {
-        return () => {
-            recognitionRef.current?.abort()
-        }
-    }, [])
-
-    const startListening = () => {
-        const speechWindow = window as SpeechRecognitionWindow
-        const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition
-
-        if (!Recognition) {
-            setError(t("speechToText.unsupported"))
-            return
-        }
-
-        setError(null)
-        setInterimText("")
-
-        const recognition = new Recognition()
-        recognition.lang = "de-DE"
-        recognition.continuous = true
-        recognition.interimResults = true
-
-        recognition.onresult = (event) => {
-            let nextInterim = ""
-
-            for (let index = event.resultIndex; index < event.results.length; index += 1) {
-                const result = event.results[index]
-                const transcript = result?.[0]?.transcript.trim() ?? ""
-                if (!transcript) {
-                    continue
-                }
-
-                if (result.isFinal) {
-                    setFinalText((text) => `${text}${text ? " " : ""}${transcript}`)
-                } else {
-                    nextInterim += `${nextInterim ? " " : ""}${transcript}`
-                }
-            }
-
-            setInterimText(nextInterim)
-        }
-
-        recognition.onerror = (event) => {
-            setError(t("speechToText.error", { message: event.error }))
-            setIsListening(false)
-        }
-
-        recognition.onend = () => {
-            if (recognitionRef.current === recognition) {
-                setIsListening(false)
-                setInterimText("")
-                recognitionRef.current = null
-            }
-        }
-
-        try {
-            recognition.start()
-            recognitionRef.current = recognition
-            setIsListening(true)
-        } catch (recognitionError) {
-            setError(
-                t("speechToText.error", {
-                    message:
-                        recognitionError instanceof Error
-                            ? recognitionError.message
-                            : String(recognitionError),
-                }),
-            )
-        }
-    }
-
-    const stopListening = () => {
-        recognitionRef.current?.stop()
-    }
-
-    const clearText = () => {
-        setFinalText("")
-        setInterimText("")
-        setError(null)
-    }
-
-    const displayedText = `${finalText}${finalText && interimText ? " " : ""}${interimText}`
+    const { displayedText, isListening, error, startListening, stopListening, clearText } =
+        useSpeechRecognition()
+    const localizedError =
+        error === "unsupported"
+            ? t("speechToText.unsupported")
+            : error
+              ? t("speechToText.error", { message: error })
+              : null
 
     return (
         <section className="speech-to-text" aria-labelledby="speech-to-text-title">
@@ -151,9 +35,9 @@ export default function SpeechToText() {
                     {t("speechToText.listening")}
                 </p>
             )}
-            {error && (
+            {localizedError && (
                 <p className="speech-to-text__error" role="alert">
-                    {error}
+                    {localizedError}
                 </p>
             )}
 

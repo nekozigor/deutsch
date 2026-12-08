@@ -94,9 +94,6 @@
         "answerIncorrect": "Incorrect. Try again."
     },
     "wordBankTest": {
-        "title": "Practice German two-way prepositions",
-        "description": "Translate each sentence by choosing tiles or speaking it aloud. Pay attention to the case after a Wechselpräposition.",
-        "instruction": "Translate into German",
         "speakAnswer": "Speak your answer",
         "stopListening": "Stop listening",
         "listening": "Listening in German...",
@@ -117,7 +114,6 @@
         "continue": "Continue",
         "finish": "Finish",
         "restart": "Try again",
-        "progress": "Sentence {{current}} of {{total}}",
         "correct": "Correct!",
         "incorrect": "Not quite. Change the words and try again.",
         "finished": "Great work! You completed all the sentences."

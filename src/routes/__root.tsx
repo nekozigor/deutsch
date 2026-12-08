@@ -4,9 +4,9 @@ import "../index.css"
 import i18n from "../i18n"
 import { I18nextProvider } from "react-i18next"
 import { LanguageProvider } from "../providers/LanguageContext"
-import LanguagePicker from "../layout/LanguagePicker"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { useState } from "react"
+import AppLayout from "../layout/AppLayout"
 
 export const Route = createRootRoute({
     head: () => ({
@@ -33,8 +33,9 @@ function RootComponent() {
                 <QueryClientProvider client={queryClient}>
                     <I18nextProvider i18n={i18n}>
                         <LanguageProvider>
-                            <LanguagePicker />
-                            <Outlet />
+                            <AppLayout>
+                                <Outlet />
+                            </AppLayout>
                         </LanguageProvider>
                     </I18nextProvider>
                 </QueryClientProvider>

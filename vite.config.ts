@@ -3,6 +3,7 @@ import babel from "@rolldown/plugin-babel"
 import { defineConfig, lazyPlugins } from "vite-plus"
 import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import netlify from "@netlify/vite-plugin-tanstack-start"
+import tailwindcss from "@tailwindcss/vite"
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -38,6 +39,7 @@ export default defineConfig({
     },
     plugins: lazyPlugins(() => [
         tanstackStart(),
+        tailwindcss(),
         netlify({
             dev: {
                 edgeFunctions: {

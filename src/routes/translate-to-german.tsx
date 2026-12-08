@@ -9,7 +9,7 @@ export const Route = createFileRoute("/translate-to-german")({
 // oxlint-disable-next-line react/only-export-components
 function TranslateToGermanPage() {
     return (
-        <main className="page">
+        <main className="h-[calc(100vh-4.25rem)] overflow-hidden p-1 max-sm:h-auto max-sm:overflow-visible max-sm:p-3">
             <div className="word-bank-layout">
                 <TranslationWordBankTest />
                 <ArticleReferencePanel />

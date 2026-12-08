@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useTranslationLanguage } from "../../providers/LanguageContext"
 import { fetchGermanSentences } from "../../db/functions"
+import { useSpeechRecognition } from "../../hooks/useSpeechRecognition"
 
 type WordTile = {
     id: string
@@ -13,37 +14,6 @@ type Exercise = {
     source: Record<"en" | "uk", string>
     answer: string[]
     tiles: WordTile[]
-}
-
-type SpeechRecognitionResult = {
-    isFinal: boolean
-    0: { transcript: string }
-}
-type SpeechRecognitionResultList = {
-    [index: number]: SpeechRecognitionResult
-    length: number
-}
-type SpeechRecognitionEvent = {
-    resultIndex: number
-    results: SpeechRecognitionResultList
-}
-type SpeechRecognitionErrorEvent = {
-    error: string
-}
-type BrowserSpeechRecognition = {
-    lang: string
-    continuous: boolean
-    interimResults: boolean
-    onresult: ((event: SpeechRecognitionEvent) => void) | null
-    onerror: ((event: SpeechRecognitionErrorEvent) => void) | null
-    onend: (() => void) | null
-    start: () => void
-    stop: () => void
-}
-type SpeechRecognitionConstructor = new () => BrowserSpeechRecognition
-type SpeechRecognitionWindow = Window & {
-    SpeechRecognition?: SpeechRecognitionConstructor
-    webkitSpeechRecognition?: SpeechRecognitionConstructor
 }
 
 function normalizeSpokenWord(word: string) {
@@ -139,9 +109,62 @@ export default function TranslationWordBankTest() {
     const [isLoading, setIsLoading] = useState(true)
     const [loadError, setLoadError] = useState<string | null>(null)
     const [loadAttempt, setLoadAttempt] = useState(0)
-    const [isListening, setIsListening] = useState(false)
     const [speechError, setSpeechError] = useState<string | null>(null)
-    const recognitionRef = useRef<BrowserSpeechRecognition | null>(null)
+
+    const handleFinalTranscript = useCallback(
+        (transcript: string) => {
+            const spokenWords = transcript.trim().split(/\s+/).filter(Boolean)
+            if (spokenWords.length === 0) {
+                setSpeechError(t("wordBankTest.speechEmpty"))
+                return
+            }
+
+            const availableTiles = [...bankTiles]
+            const matchedTiles: WordTile[] = []
+            for (const spokenWord of spokenWords) {
+                const match = findSpeechMatch(spokenWord, availableTiles)
+                if (!match) {
+                    setSpeechError(t("wordBankTest.speechWordNotFound", { word: spokenWord }))
+                    return
+                }
+
+                matchedTiles.push(match)
+                availableTiles.splice(availableTiles.indexOf(match), 1)
+            }
+
+            setSelectedTiles(matchedTiles)
+            setAnswerStatus(null)
+            setSpeechError(null)
+        },
+        [bankTiles, t],
+    )
+
+    const {
+        isListening,
+        error: recognitionError,
+        startListening,
+        stopListening,
+    } = useSpeechRecognition({
+        interimResults: false,
+        onFinalTranscript: handleFinalTranscript,
+    })
+
+    const startSpeechRecognition = useCallback(() => {
+        setSpeechError(null)
+        startListening()
+    }, [startListening])
+
+    useEffect(() => {
+        if (!recognitionError) {
+            return
+        }
+
+        setSpeechError(
+            recognitionError === "unsupported"
+                ? t("wordBankTest.speechUnsupported")
+                : t("wordBankTest.speechError", { message: recognitionError }),
+        )
+    }, [recognitionError, t])
 
     useEffect(() => {
         let cancelled = false
@@ -211,24 +234,11 @@ export default function TranslationWordBankTest() {
         }
     }, [loadAttempt])
 
-    useEffect(() => {
-        return () => {
-            const recognition = recognitionRef.current
-            if (recognition) {
-                recognition.onend = null
-                recognition.onerror = null
-                recognition.onresult = null
-                recognition.stop()
-            }
-        }
-    }, [])
-
     const exercise = exercises[questionIndex]
 
     if (isLoading) {
         return (
-            <section className="word-bank-test">
-                <h1>{t("wordBankTest.title")}</h1>
+            <section className="mx-auto max-w-[44rem] text-center">
                 <p role="status">{t("wordBankTest.loading")}</p>
             </section>
         )
@@ -236,10 +246,13 @@ export default function TranslationWordBankTest() {
 
     if (loadError) {
         return (
-            <section className="word-bank-test">
-                <h1>{t("wordBankTest.title")}</h1>
+            <section className="mx-auto max-w-[44rem] text-center">
                 <p role="alert">{t("wordBankTest.loadError", { message: loadError })}</p>
-                <button type="button" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
+                <button
+                    type="button"
+                    className="min-h-11 rounded-lg border border-[#c9bddb] bg-white px-4 py-2 font-semibold"
+                    onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+                >
                     {t("wordBankTest.retry")}
                 </button>
             </section>
@@ -248,10 +261,13 @@ export default function TranslationWordBankTest() {
 
     if (exercises.length === 0) {
         return (
-            <section className="word-bank-test">
-                <h1>{t("wordBankTest.title")}</h1>
+            <section className="mx-auto max-w-[44rem] text-center">
                 <p role="status">{t("wordBankTest.empty")}</p>
-                <button type="button" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
+                <button
+                    type="button"
+                    className="min-h-11 rounded-lg border border-[#c9bddb] bg-white px-4 py-2 font-semibold"
+                    onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+                >
                     {t("wordBankTest.retry")}
                 </button>
             </section>
@@ -284,75 +300,7 @@ export default function TranslationWordBankTest() {
         setAnswerStatus(answer === correctAnswer ? "correct" : "incorrect")
     }
 
-    const startSpeechRecognition = () => {
-        const speechWindow = window as SpeechRecognitionWindow
-        const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition
-
-        if (!Recognition) {
-            setSpeechError(t("wordBankTest.speechUnsupported"))
-            return
-        }
-
-        setSpeechError(null)
-        const recognition = new Recognition()
-        recognition.lang = "de-DE"
-        recognition.continuous = false
-        recognition.interimResults = false
-        recognition.onresult = (event) => {
-            const result = event.results[event.resultIndex]
-            if (!result?.isFinal) {
-                return
-            }
-
-            const spokenWords = (result[0]?.transcript ?? "").trim().split(/\s+/).filter(Boolean)
-            if (spokenWords.length === 0) {
-                setSpeechError(t("wordBankTest.speechEmpty"))
-                return
-            }
-
-            const availableTiles = [...bankTiles]
-            const matchedTiles: WordTile[] = []
-            for (const spokenWord of spokenWords) {
-                const match = findSpeechMatch(spokenWord, availableTiles)
-                if (!match) {
-                    setSpeechError(t("wordBankTest.speechWordNotFound", { word: spokenWord }))
-                    return
-                }
-
-                matchedTiles.push(match)
-                availableTiles.splice(availableTiles.indexOf(match), 1)
-            }
-
-            setSelectedTiles(matchedTiles)
-            setAnswerStatus(null)
-            setSpeechError(null)
-        }
-        recognition.onerror = (event) => {
-            setSpeechError(t("wordBankTest.speechError", { message: event.error }))
-        }
-        recognition.onend = () => {
-            if (recognitionRef.current === recognition) {
-                setIsListening(false)
-                recognitionRef.current = null
-            }
-        }
-
-        try {
-            recognition.start()
-            recognitionRef.current = recognition
-            setIsListening(true)
-        } catch (error) {
-            setSpeechError(
-                t("wordBankTest.speechError", {
-                    message: error instanceof Error ? error.message : String(error),
-                }),
-            )
-        }
-    }
-
-    const stopSpeechRecognition = () => {
-        recognitionRef.current?.stop()
-    }
+    const stopSpeechRecognition = stopListening
 
     const advance = () => {
         stopSpeechRecognition()
@@ -378,82 +326,96 @@ export default function TranslationWordBankTest() {
     }
 
     return (
-        <section className="word-bank-test">
-            <h1>{t("wordBankTest.title")}</h1>
-            <p>{t("wordBankTest.description")}</p>
-
+        <section className="box-border min-h-[31rem] w-full rounded-xl border border-[#d8cde8] bg-white p-8 text-center shadow-[0_0.35rem_0.9rem_rgb(34_18_54/12%)] max-sm:min-h-0 max-sm:p-3">
             {isFinished ? (
-                <div className="word-bank-test__finished" role="status">
-                    <p>{t("wordBankTest.finished")}</p>
-                    <button type="button" onClick={restart}>
+                <div
+                    className="mt-8 rounded-2xl border border-[#d8cde8] bg-white p-8"
+                    role="status"
+                >
+                    <p className="mt-0 text-xl font-bold text-[#08060d]">
+                        {t("wordBankTest.finished")}
+                    </p>
+                    <button
+                        type="button"
+                        className="min-h-11 rounded-lg border border-[#c9bddb] bg-white px-4 py-2 font-semibold"
+                        onClick={restart}
+                    >
                         {t("wordBankTest.restart")}
                     </button>
                 </div>
             ) : (
                 <>
-                    <div className="word-bank-test__progress">
-                        <span>
-                            {t("wordBankTest.progress", {
-                                current: questionIndex + 1,
-                                total: exercises.length,
-                            })}
-                        </span>
-                        <div
-                            className="word-bank-test__progress-track"
-                            role="progressbar"
-                            aria-valuemin={1}
-                            aria-valuemax={exercises.length}
-                            aria-valuenow={questionIndex + 1}
+                    <div className="flex items-center gap-4 rounded-2xl border border-[#d8cde8] bg-white px-6 py-5 text-left shadow-[0_4px_0_#b9a6d1] max-sm:p-3">
+                        <span
+                            className="grid h-10 w-10 flex-none place-items-center rounded-full bg-[#6b3db5] text-xl text-white"
+                            aria-hidden="true"
                         >
-                            <div
-                                style={{
-                                    width: `${((questionIndex + 1) / exercises.length) * 100}%`,
-                                }}
-                            />
-                        </div>
+                            ↗
+                        </span>
+                        <p className="m-0 text-xl font-semibold text-[#08060d] max-sm:text-[1.05rem]">
+                            {exercise.source[language]}
+                        </p>
                     </div>
-
-                    <div className="word-bank-test__prompt">
-                        <span aria-hidden="true">↗</span>
-                        <p>{exercise.source[language]}</p>
-                    </div>
-
-                    <p className="word-bank-test__instruction">{t("wordBankTest.instruction")}</p>
 
                     <button
                         type="button"
+                        className="mx-auto mt-5 grid h-[3.75rem] w-[3.75rem] place-items-center rounded-full border-0 bg-[#6b3db5] p-3 text-white disabled:cursor-default disabled:opacity-65 aria-pressed:bg-[#c62828]"
                         aria-pressed={isListening}
+                        aria-label={
+                            isListening
+                                ? t("wordBankTest.stopListening")
+                                : t("wordBankTest.speakAnswer")
+                        }
+                        title={
+                            isListening
+                                ? t("wordBankTest.stopListening")
+                                : t("wordBankTest.speakAnswer")
+                        }
                         disabled={answerStatus === "correct"}
                         onClick={isListening ? stopSpeechRecognition : startSpeechRecognition}
                     >
-                        {isListening
-                            ? t("wordBankTest.stopListening")
-                            : t("wordBankTest.speakAnswer")}
+                        {isListening ? (
+                            <svg
+                                className="h-7 w-7 fill-current stroke-current stroke-[1.8]"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <rect x="7" y="7" width="10" height="10" rx="1" />
+                            </svg>
+                        ) : (
+                            <svg
+                                className="h-7 w-7 fill-current stroke-current stroke-[1.8] [&_path]:fill-none"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <rect x="9" y="3" width="6" height="11" rx="3" />
+                                <path d="M5.5 11.5v.5a6.5 6.5 0 0 0 13 0v-.5" />
+                                <path d="M12 18.5V21M8.5 21h7" />
+                            </svg>
+                        )}
                     </button>
                     {isListening && <p role="status">{t("wordBankTest.listening")}</p>}
                     {speechError && <p role="alert">{speechError}</p>}
 
                     <div
-                        className="word-bank-test__answer"
+                        className="flex min-h-20 flex-wrap content-center justify-center gap-[0.55rem] border-b-2 border-[#cfc5dd] p-3"
                         aria-label={t("wordBankTest.answerLabel")}
                     >
                         {selectedTiles.length === 0 ? (
-                            <span className="word-bank-test__placeholder">
-                                {t("wordBankTest.placeholder")}
-                            </span>
+                            <span className="text-[#81798b]">{t("wordBankTest.placeholder")}</span>
                         ) : (
                             selectedTiles.map((tile, index) => {
                                 const positionClass =
                                     answerStatus === null
                                         ? ""
                                         : tile.word === exercise.answer[index]
-                                          ? " word-bank-test__tile--correct"
-                                          : " word-bank-test__tile--incorrect"
+                                          ? " border-[#16803c] bg-[#16803c] text-white opacity-100"
+                                          : " border-[#c62828] bg-[#c62828] text-white"
 
                                 return (
                                     <button
                                         key={tile.id}
-                                        className={`word-bank-test__tile${positionClass}`}
+                                        className={`min-h-11 w-max justify-self-center rounded-[0.65rem] border border-[#c9bddb] border-b-[3px] px-3 py-2 font-semibold text-[#352a44] disabled:cursor-default disabled:opacity-65${positionClass || " bg-white"}`}
                                         type="button"
                                         aria-label={t("wordBankTest.removeWord", {
                                             word: tile.word,
@@ -469,7 +431,7 @@ export default function TranslationWordBankTest() {
                     </div>
 
                     <div
-                        className="word-bank-test__tiles"
+                        className="my-6 flex flex-wrap justify-center gap-[0.65rem_0.5rem]"
                         aria-label={t("wordBankTest.wordBankLabel")}
                     >
                         {bankTiles.map((tile) => {
@@ -478,7 +440,11 @@ export default function TranslationWordBankTest() {
                             return (
                                 <button
                                     key={tile.id}
-                                    className={`word-bank-test__tile${isSelected ? " word-bank-test__tile--selected" : ""}`}
+                                    className={
+                                        isSelected
+                                            ? "min-h-11 w-max justify-self-center rounded-[0.65rem] border border-[#c9c4d0] border-b-[#aaa4b2] border-b-[3px] bg-[#e8e6eb] px-3 py-2 font-semibold text-[#77717f] opacity-100"
+                                            : "min-h-11 w-max justify-self-center rounded-[0.65rem] border border-[#c9bddb] border-b-[3px] bg-white px-3 py-2 font-semibold text-[#352a44] hover:bg-[#f7f3fc] disabled:cursor-default disabled:opacity-65"
+                                    }
                                     type="button"
                                     aria-pressed={isSelected}
                                     disabled={isSelected || answerStatus === "correct"}
@@ -490,9 +456,13 @@ export default function TranslationWordBankTest() {
                         })}
                     </div>
 
-                    <div className="word-bank-test__actions">
+                    <div className="mt-6 flex flex-wrap justify-center gap-3">
                         {answerStatus === "correct" ? (
-                            <button type="button" onClick={advance}>
+                            <button
+                                type="button"
+                                className="min-h-11 min-w-40 rounded-[0.65rem] border border-[#6b3db5] border-b-[#4a2784] border-b-[3px] bg-[#6b3db5] px-4 py-2 font-semibold text-white"
+                                onClick={advance}
+                            >
                                 {t(
                                     questionIndex === exercises.length - 1
                                         ? "wordBankTest.finish"
@@ -502,6 +472,7 @@ export default function TranslationWordBankTest() {
                         ) : (
                             <button
                                 type="button"
+                                className="min-h-11 min-w-40 rounded-[0.65rem] border border-[#6b3db5] border-b-[#4a2784] border-b-[3px] bg-[#6b3db5] px-4 py-2 font-semibold text-white disabled:border-[#b6a8ca] disabled:bg-[#b6a8ca]"
                                 onClick={checkAnswer}
                                 disabled={selectedTiles.length === 0}
                             >
@@ -510,7 +481,7 @@ export default function TranslationWordBankTest() {
                         )}
                         <button
                             type="button"
-                            className="word-bank-test__clear"
+                            className="min-h-11 rounded-[0.65rem] border border-[#c9bddb] border-b-[3px] bg-white px-4 py-2 font-semibold text-[#6b3db5] disabled:cursor-default disabled:opacity-65"
                             onClick={() => {
                                 setSelectedTiles([])
                                 setAnswerStatus(null)
@@ -524,7 +495,11 @@ export default function TranslationWordBankTest() {
 
                     {answerStatus && (
                         <p
-                            className={`word-bank-test__feedback word-bank-test__feedback--${answerStatus}`}
+                            className={
+                                answerStatus === "correct"
+                                    ? "mt-4 min-h-6 font-bold text-[#16803c]"
+                                    : "mt-4 min-h-6 font-bold text-[#b42318]"
+                            }
                             role="status"
                             aria-live="polite"
                         >

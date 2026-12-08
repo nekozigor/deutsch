@@ -4,7 +4,7 @@
     align-items: center;
     justify-content: center;
     gap: 0;
-    min-height: calc(100vh - 4rem);
+    height: 100%;
 }
 
 .article-reference-panel {
