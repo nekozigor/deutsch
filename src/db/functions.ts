@@ -18,11 +18,18 @@ import {
 } from "./schema"
 
 async function getOrCreateTag(name: string) {
-    const [insertedTag] = await db
-        .insert(tags)
-        .values({ name })
-        .onConflictDoNothing()
-        .returning({ id: tags.id })
+    let insertedTag: { id: number } | undefined
+    try {
+        ;[insertedTag] = await db
+            .insert(tags)
+            .values({ name })
+            .onConflictDoNothing()
+            .returning({ id: tags.id })
+    } catch (error) {
+        const cause = error instanceof Error && error.cause ? error.cause : error
+        console.error(`Failed to insert tag "${name}"`, cause)
+        throw error
+    }
 
     if (insertedTag) {
         return insertedTag
