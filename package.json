@@ -10,6 +10,8 @@
         "preview": "vp preview",
         "prepare": "vp config",
         "ss": "pnpm dlx supabase start",
+        "migrate": "pnpm dlx supabase db push",
+        "db_diff": "pnpm dlx supabase db diff -f ",
         "db:generate": "drizzle-kit generate",
         "db:push": "drizzle-kit push"
     },

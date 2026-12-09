@@ -17,6 +17,26 @@ import {
     wordsTranslate,
 } from "./schema"
 
+async function getOrCreateTag(name: string) {
+    const [insertedTag] = await db
+        .insert(tags)
+        .values({ name })
+        .onConflictDoNothing()
+        .returning({ id: tags.id })
+
+    if (insertedTag) {
+        return insertedTag
+    }
+
+    const [existingTag] = await db.select({ id: tags.id }).from(tags).where(eq(tags.name, name))
+
+    if (!existingTag) {
+        throw new Error(`Tag "${name}" was not found after insert conflict`)
+    }
+
+    return existingTag
+}
+
 export const fetchAllTags = createServerFn({ method: "GET" }).handler(async () => {
     return db.select({ id: tags.id, name: tags.name }).from(tags).orderBy(asc(tags.name))
 })
@@ -195,11 +215,7 @@ export const importExerciseFiles = createServerFn({ method: "POST" }).handler(as
             }>
         }
 
-        const [tag] = await db
-            .insert(tags)
-            .values({ name: file.topic })
-            .onConflictDoUpdate({ target: tags.name, set: { name: file.topic } })
-            .returning({ id: tags.id })
+        const tag = await getOrCreateTag(file.topic)
 
         for (const entry of file.words) {
             let [word] = await db
@@ -313,11 +329,7 @@ export const importExerciseFiles = createServerFn({ method: "POST" }).handler(as
             }>
         }
 
-        const [tag] = await db
-            .insert(tags)
-            .values({ name: file.topic })
-            .onConflictDoUpdate({ target: tags.name, set: { name: file.topic } })
-            .returning({ id: tags.id })
+        const tag = await getOrCreateTag(file.topic)
 
         for (const exercise of file.sentences) {
             const germanText = exercise.answer.join(" ")
